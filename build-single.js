@@ -21,8 +21,8 @@ let html = read('index.html')
   .replace('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', `<link rel="icon" href="${favicon}" type="image/svg+xml">`)
   .replace(/  <link rel="preload" href="assets\/img\/[^"]+" as="image"[^>]*>\n/g, '')
   .replace(/  <link rel="preload" href="assets\/fonts\/[^"]+" as="font"[^>]*>\n/g, '')
-  .replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}\n</style>`)
-  .replace('<script src="js/i18n.js"></script>\n  <script src="js/main.js"></script>', () => `<script>\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`);
+  .replace(/<link rel="stylesheet" href="css\/style\.css(?:\?v=[0-9a-f]+)?">/, () => `<style>\n${css}\n</style>`)
+  .replace(/<script src="js\/i18n\.js(?:\?v=[0-9a-f]+)?"><\/script>\n  <script src="js\/main\.js(?:\?v=[0-9a-f]+)?"><\/script>/, () => `<script>\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`);
 
 if (/(href|src)="(css|js|assets)\//.test(html)) throw new Error('Maradt külső hivatkozás');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });

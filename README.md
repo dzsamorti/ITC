@@ -27,6 +27,18 @@ A szerkesztések után így készíthető el újra:
 node build-single.js
 ```
 
+## Frissítés a tárhelyen
+
+A szerver a CSS- és JS-fájlokat napokig a böngészőben tárolja. Ezért a `css/` vagy `js/` fájlok
+módosítása után futtasd le:
+
+```bash
+node stamp-assets.js
+```
+
+Ez az `index.html`-ben a hivatkozásokhoz verziószámot ír (pl. `css/style.css?v=dda4c78f`), így a
+látogatók böngészője azonnal az új fájlokat tölti le. Utána az `index.html`-t is fel kell tölteni.
+
 ## Mit hol lehet szerkeszteni
 
 | Mit | Hol |
