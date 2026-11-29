@@ -170,6 +170,12 @@ body:not(.is-home) .scene__photo { transform: scale(1.1); filter: blur(3px) satu
 body:not(.is-home) .scene__sky { filter: blur(3px) saturate(.9); }
 body:not(.is-home) .scene__wash { opacity: 0; }
 body:not(.is-home) .scene__dim { opacity: 1; }
+/* A főoldalra lépve a fotó azonnal éles és a helyén van (nem élesedik ki, nem zoomol vissza),
+   a sötétítés pedig gyorsan eltűnik: a főoldal tisztán, egyszerre jelenik meg */
+body.is-home .scene__photo,
+body.is-home .scene__sky { transition: none; }
+body.is-home .scene__wash,
+body.is-home .scene__dim { transition-duration: .3s; }
 
 /* Betöltés: amíg a háttérképek és a betűtípusok be nem töltődnek, és a kártyák méretét ki nem
    számoltuk, a háttérrel egyező színátmenet takarja az oldalt; utána minden egyszerre, egy rövid
@@ -204,7 +210,7 @@ html.is-loading *::after { transition: none !important; animation: none !importa
   align-items: center;
   gap: clamp(16px, 2.4vw, 36px);
   color: var(--white);
-  transition: color .5s var(--ease);
+  transition: color .2s var(--ease);
 }
 body.is-home .site-header { color: var(--ink); }
 
@@ -334,24 +340,22 @@ body:not(.is-home) .brand__s2 { fill: url(#itc-nSlL); }
   inset: var(--header-h) 0 0 0;
   z-index: 10;
 }
+/* Nézetváltás: a régi nézet gyorsan eltűnik, az új rövid áttűnéssel, csúszás nélkül jelenik meg,
+   így a két oldal szövege nem látszik egymáson (nem hat elmosódottnak) */
 .view {
   position: absolute;
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(18px);
   transition:
-    opacity .5s var(--ease),
-    transform .6s var(--ease),
-    visibility 0s linear .6s;
+    opacity .15s var(--ease),
+    visibility 0s linear .15s;
 }
 .view.is-active {
   opacity: 1;
   visibility: visible;
-  transform: none;
   transition:
-    opacity .6s var(--ease) .12s,
-    transform .7s var(--ease) .12s,
+    opacity .35s var(--ease) .1s,
     visibility 0s;
 }
 body:not(.is-ready) .view { transition: none; }
