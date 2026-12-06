@@ -39,6 +39,30 @@ node stamp-assets.js
 Ez az `index.html`-ben a hivatkozásokhoz verziószámot ír (pl. `css/style.css?v=dda4c78f`), így a
 látogatók böngészője azonnal az új fájlokat tölti le. Utána az `index.html`-t is fel kell tölteni.
 
+## Szolgáltatás-aloldalak (Google)
+
+A három szolgáltatásnak saját, önálló oldala van, saját címmel és leírással a Google-találatokhoz:
+
+| Oldal | Cím | Fájl |
+| --- | --- | --- |
+| Exportellenőrzés | `https://itctrade.eu/exportellenorzes` | `exportellenorzes.html` |
+| Szankciók | `https://itctrade.eu/szankciok` | `szankciok.html` |
+| Ellátási lánc és kockázatkezelés | `https://itctrade.eu/ellatasi-lanc` | `ellatasi-lanc.html` |
+
+Az aloldalakat **nem kézzel kell szerkeszteni**: a `build-pages.js` készíti el őket az `index.html`-ből.
+Ugyanúgy néznek ki, mint a főoldal, de megnyitáskor a megfelelő szolgáltatás látszik, és a panelben
+a gomb alatt részletes leírás is van. Ezek szövege a `js/i18n.js`-ben van (`page.*.title`,
+`page.*.description`, `svc.*.more`). A kiterjesztés nélküli címeket a `.htaccess` szolgálja ki.
+
+**Bármilyen szerkesztés után** elég ezt az egyet futtatni (a `prerender.js`-t és a
+`stamp-assets.js`-t is lefuttatja, és a `sitemap.xml`-t is frissíti):
+
+```bash
+node build-pages.js
+```
+
+Feltöltéskor az `index.html` mellett a három aloldalt, a `.htaccess`-t és a `sitemap.xml`-t is fel kell tölteni.
+
 ## Mit hol lehet szerkeszteni
 
 | Mit | Hol |
@@ -69,4 +93,4 @@ látogatók böngészője azonnal az új fájlokat tölti le. Utána az `index.h
 ## Közvetlen hivatkozások
 
 Minden nézetnek saját címe van, így linkelhető és a böngésző „vissza” gombja is működik:
-`#about`, `#services`, `#services/export`, `#services/sanctions`, `#services/fta`, `#news`, `#contact`, `#contact/impresszum`, `#contact/adatkezeles`.
+`/exportellenorzes`, `/szankciok`, `/ellatasi-lanc`, `#about`, `#services`, `#services/export`, `#services/sanctions`, `#services/fta`, `#news`, `#contact`, `#contact/impresszum`, `#contact/adatkezeles`.

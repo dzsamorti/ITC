@@ -24,6 +24,11 @@ let html = read('index.html')
   .replace(/<link rel="stylesheet" href="css\/style\.css(?:\?v=[0-9a-f]+)?">/, () => `<style>\n${css}\n</style>`)
   .replace(/<script src="js\/i18n\.js(?:\?v=[0-9a-f]+)?"><\/script>\n  <script src="js\/main\.js(?:\?v=[0-9a-f]+)?"><\/script>/, () => `<script>\n${js.replace(/<\/script/gi, '<\\/script')}\n</script>`);
 
+// a szolgáltatás-aloldalak linkjei helyett az egyfájlos változatban a nézetek
+html = html.replace(/href="exportellenorzes" data-page-link/, 'href="#services/export"')
+  .replace(/href="szankciok" data-page-link/, 'href="#services/sanctions"')
+  .replace(/href="ellatasi-lanc" data-page-link/, 'href="#services/fta"');
+
 if (/(href|src)="(css|js|assets)\//.test(html)) throw new Error('Maradt külső hivatkozás');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/index.html'), html);

@@ -939,6 +939,27 @@ body:not(.is-ready) .view { transition: none; }
   padding-bottom: calc(clamp(11px, 1.8vh, 15px) * var(--ps, 1));
 }
 
+/* Szolgáltatás-aloldalak (exportellenorzes.html stb.): részletes leírás a panelben, a gomb alatt.
+   A panel ilyenkor görgethető; a betűméret-illesztés (--ps) ezt a részt nem számolja bele. */
+.panel__more {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 14px);
+  margin-top: clamp(6px, 1.4vh, 14px);
+  padding-top: clamp(16px, 2.6vh, 26px);
+  border-top: 1px solid var(--line);
+  max-width: 60em;
+}
+.panel__sub {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.12rem, 2.5vh, 1.4rem);
+  line-height: 1.3;
+  color: var(--white);
+}
+.panel__sub:not(:first-child) { margin-top: clamp(6px, 1.2vh, 12px); }
+.panel__more p { font-size: clamp(.92rem, 1.9vh, 1.04rem); line-height: 1.65; color: var(--text); }
+
 /* --- Hírek --- */
 .inner--news { justify-content: center; }
 .news {
@@ -1701,6 +1722,16 @@ window.ITC_I18N = {
     'meta.title': 'itctrade – Exportellenőrzés és szankciós tanácsadás',
     'meta.description': 'Exportellenőrzés, dual-use termékbesorolás, kiviteli engedélyek és szankciós tanácsadás magyar cégeknek. Az itctrade gyakorlati compliance megoldásokat ad.',
 
+    'page.export.title': "Exportellenőrzés és dual-use termékbesorolás | itctrade",
+    'page.export.description': "Exportellenőrzési tanácsadás magyar és uniós cégeknek: kettős felhasználású (dual-use) és katonai termékek besorolása, kiviteli engedélyek, belső megfelelési program (ICP).",
+    'page.sanctions.title': "Szankciós megfelelés és tanácsadás az EU-ban | itctrade",
+    'page.sanctions.description': "Szankciós tanácsadás magyar és uniós cégeknek: partnerszűrés az EU, OFAC, ENSZ és UK listák alapján, tulajdonosi átvilágítás, orosz és belarusz szankciók, „no re-export to Russia” záradék.",
+    'page.fta.title': "Ellátási lánc kockázatkezelés és beszállítói átvilágítás | itctrade",
+    'page.fta.description': "Ellátási lánc kockázatkezelés: beszállítói átvilágítás, szankciós és exportellenőrzési kockázatok szűrése a beszállítói láncban, kockázati térkép és szerződéses biztosítékok.",
+    'svc.export.more': "<h2 class=\"panel__sub\">Mikor van szükség exportellenőrzésre?</h2><p>Az Európai Unióban a kettős felhasználású (dual-use) termékek kivitelét a 2021/821/EU rendelet szabályozza. Kettős felhasználású minden olyan termék, szoftver és technológia, amely polgári és katonai célra is használható: például bizonyos szerszámgépek, elektronikai alkatrészek, érzékelők, vegyi anyagok vagy titkosítást használó szoftverek. Ha a termék szerepel a rendelet I. mellékletében, az Unión kívülre történő kiviteléhez engedély kell. A katonai termékekre az EU közös katonai listája és a hazai haditechnikai szabályok vonatkoznak.</p><p>Az engedélykötelezettség nem csak a terméken múlik. A „catch-all” szabályok alapján listán nem szereplő termék kivitele is engedélyköteles lehet, ha a végfelhasználás katonai célú vagy tömegpusztító fegyverhez kapcsolódhat. Engedély kellhet a technológia e-mailben vagy felhőben történő átadásához, valamint a közvetítéshez és a technikai segítségnyújtáshoz is.</p><h2 class=\"panel__sub\">Hogyan dolgozunk?</h2><p>Először feltérképezzük a termékeket, a műszaki paramétereket és a célpiacokat, majd dokumentáltan besoroljuk őket az uniós listák szerint. Ha az áru amerikai eredetű részt vagy technológiát tartalmaz, az amerikai szabályok (EAR, ECCN) szerinti besorolást is elvégezzük. Ahol engedély kell, előkészítjük a kérelmet és a végfelhasználói nyilatkozatot, és segítünk a kapcsolattartásban a hazai engedélyező hatósággal.</p><p>A hosszú távú megfelelés alapja a belső megfelelési program (ICP): ki felel a besorolásért, hogyan szűrjük a megrendeléseket, mit rögzítünk, és mi a teendő gyanús jel esetén. Az ICP-t a cég méretéhez és termékeihez igazítjuk, nem sablonból dolgozunk.</p><h2 class=\"panel__sub\">Kiknek ajánljuk?</h2><p>Gépipari, elektronikai, vegyipari, szoftverfejlesztő és védelmi ipari cégeknek, valamint olyan kereskedőknek és logisztikai szolgáltatóknak, amelyek az Unión kívülre szállítanak. Különösen hasznos, ha a cég most kezd exportálni, új piacra lép, vagy egy nagy vevő compliance-kérdőívet küldött.</p>",
+    'svc.sanctions.more': "<h2 class=\"panel__sub\">Miért fontos a szankciós megfelelés?</h2><p>Az Európai Unió korlátozó intézkedései minden uniós cégre közvetlenül vonatkoznak. Tiltják a listán szereplő személyeknek és szervezeteknek történő pénzeszköz- és gazdasági erőforrás-átadást, és számos termék, szolgáltatás és technológia kivitelét vagy behozatalát egyes országokba, elsősorban Oroszországba és Belaruszba. Az orosz intézkedések fő jogszabályai a 833/2014/EU és a 269/2014/EU rendelet, amelyeket az Unió rendszeresen újabb szankciós csomagokkal bővít.</p><p>A tilalom nem csak a listán szereplőkre vonatkozik: azokra a cégekre is kiterjed, amelyek listás személy tulajdonában vagy irányítása alatt állnak. Ezért nem elég a partner nevét ellenőrizni, a tulajdonosi hátteret is meg kell vizsgálni. Ha a cég amerikai, brit vagy ENSZ-szankciókkal érintett piacon is jelen van, vagy dollárban számláz, az OFAC, az OFSI és az ENSZ listái is számítanak.</p><h2 class=\"panel__sub\">Hogyan dolgozunk?</h2><p>Partnerszűrést végzünk az EU, az OFAC, az ENSZ és az Egyesült Királyság listái alapján, és átvilágítjuk a tulajdonosi és irányítási szerkezetet. Megvizsgáljuk, hogy a termékekre vonatkozik-e ágazati tilalom, és felülvizsgáljuk a szerződéseket, köztük a 12g. cikk szerinti „no re-export to Russia” záradékot. Segítünk felismerni a megkerülés jeleit, például a szokatlan szállítási útvonalakat, az új közvetítőket vagy a harmadik országokon át érkező megrendeléseket.</p><p>Végül írásos szankciós szabályzatot és eszkalációs folyamatot készítünk, és képzést tartunk a munkatársaknak, hogy a napi munkában is tudják, mikor kell megállni és kérdezni.</p><h2 class=\"panel__sub\">Kiknek ajánljuk?</h2><p>Minden olyan magyar és uniós cégnek, amely harmadik országokba exportál, onnan vásárol, vagy közvetítőkön keresztül kereskedik, különösen Kelet-Európa, Közép-Ázsia, a Kaukázus és a Közel-Kelet felé.</p>",
+    'svc.fta.more': "<h2 class=\"panel__sub\">Hol rejtőzik a kockázat az ellátási láncban?</h2><p>A szabályozási kockázat nem áll meg a közvetlen partnernél. Egy rendben lévőnek tűnő beszállító mögött állhat szankcionált tulajdonos, egy alkatrész érkezhet korlátozott forrásból, és egy alvállalkozó is okozhat exportellenőrzési jogsértést. Az ilyen hibák következménye lehet a szállítás leállása, a vámnál elakadt áru, a nagy vevő elvesztése vagy hatósági eljárás.</p><p>Egyre több nagyvállalati és állami vevő kéri a beszállítóitól, hogy igazolják az ellátási lánc átvilágítását. Aki ezt dokumentáltan meg tudja mutatni, versenyelőnyhöz jut.</p><h2 class=\"panel__sub\">Hogyan dolgozunk?</h2><p>Feltérképezzük az ellátási láncot, és kockázati térképet készítünk a beszállítók országa, tulajdonosi háttere, termékei és szerepe alapján. A kulcsbeszállítókat átvilágítjuk és minősítjük, szankciós listákon szűrjük, és ellenőrizzük, hogy az általuk szállított termékekre vonatkozik-e exportellenőrzési vagy behozatali korlátozás.</p><p>Ezután beépítjük a szerződésekbe a szükséges nyilatkozatokat, auditjogot és felmondási jogot, és rögzítjük a teendőket arra az esetre, ha egy partner később listára kerül. Üzletmenet-folytonossági tervet készítünk a kritikus beszállítókra, és képzést tartunk a beszerzési csapatnak.</p><h2 class=\"panel__sub\">Kiknek ajánljuk?</h2><p>Gyártó cégeknek, amelyek sok országból vásárolnak alapanyagot és alkatrészt, a védelmi és járműipari beszállítói láncban dolgozó cégeknek, valamint mindenkinek, akitől a vevője beszállítói átvilágítást vagy compliance-nyilatkozatot kér.</p>",
+
     'nav.home': 'Főoldal',
     'nav.brand': 'ITC – vissza a főoldalra',
     'nav.about': 'Az ITC-ről',
@@ -1846,6 +1877,16 @@ window.ITC_I18N = {
   en: {
     'meta.title': 'itctrade – Export Control and Sanctions Advisory',
     'meta.description': 'Export control, dual-use classification, export licensing and sanctions advisory for companies in Hungary and the EU. itctrade delivers practical trade compliance.',
+
+    'page.export.title': "Export Control and Dual-Use Classification | itctrade",
+    'page.export.description': "Export control advisory for companies in Hungary and the EU: dual-use and military product classification, export licences and Internal Compliance Programmes (ICP).",
+    'page.sanctions.title': "EU Sanctions Compliance and Advisory | itctrade",
+    'page.sanctions.description': "Sanctions advisory for companies in Hungary and the EU: screening against EU, OFAC, UN and UK lists, ownership checks, Russia and Belarus sanctions, the “no re-export to Russia” clause.",
+    'page.fta.title': "Supply Chain Risk Management and Supplier Due Diligence | itctrade",
+    'page.fta.description': "Supply chain risk management: supplier due diligence, sanctions and export control risk screening across the supply chain, risk mapping and contractual safeguards.",
+    'svc.export.more': "<h2 class=\"panel__sub\">When do you need export control?</h2><p>In the European Union, exports of dual-use items are governed by Regulation (EU) 2021/821. Dual-use items are goods, software and technology that can be used for both civil and military purposes, such as certain machine tools, electronic components, sensors, chemicals or software using encryption. If an item is listed in Annex I of the Regulation, exporting it outside the EU requires a licence. Military items fall under the EU Common Military List and national rules.</p><p>Licensing does not depend on the item alone. Under “catch-all” rules, an unlisted item may also need a licence if the end use is military or may be linked to weapons of mass destruction. A licence may also be needed to transfer technology by email or via the cloud, and for brokering and technical assistance.</p><h2 class=\"panel__sub\">How we work</h2><p>We first map your products, technical parameters and target markets, then classify them against the EU lists and document the result. If goods contain US-origin parts or technology, we also classify them under US rules (EAR, ECCN). Where a licence is needed, we prepare the application and end-user statement and support communication with the national licensing authority.</p><p>Long-term compliance rests on an Internal Compliance Programme (ICP): who is responsible for classification, how orders are screened, what is recorded, and what to do when a red flag appears. We tailor the ICP to your size and products rather than working from a template.</p><h2 class=\"panel__sub\">Who is it for?</h2><p>Machinery, electronics, chemicals, software and defence companies, as well as traders and logistics providers shipping outside the EU. It is especially useful when a company is starting to export, entering a new market, or has received a compliance questionnaire from a major customer.</p>",
+    'svc.sanctions.more': "<h2 class=\"panel__sub\">Why sanctions compliance matters</h2><p>EU restrictive measures apply directly to every EU company. They prohibit making funds or economic resources available to listed persons and entities, and restrict exports and imports of many goods, services and technologies to and from certain countries, above all Russia and Belarus. The main Russia measures are Regulations (EU) No 833/2014 and 269/2014, which the EU regularly extends with new sanctions packages.</p><p>The prohibition does not stop at listed parties: it also covers companies owned or controlled by a listed person. So checking a partner’s name is not enough; the ownership structure must be checked too. If you are active in markets affected by US, UK or UN sanctions, or invoice in US dollars, the OFAC, OFSI and UN lists matter as well.</p><h2 class=\"panel__sub\">How we work</h2><p>We screen partners against EU, OFAC, UN and UK lists and review ownership and control structures. We check whether sectoral prohibitions apply to your products and review contracts, including the “no re-export to Russia” clause under Article 12g. We help you spot signs of circumvention, such as unusual shipping routes, new intermediaries or orders coming through third countries.</p><p>Finally, we draft a written sanctions policy and escalation process and train your staff, so they know in day-to-day work when to stop and ask.</p><h2 class=\"panel__sub\">Who is it for?</h2><p>Any company in Hungary or the EU that exports to third countries, buys from them, or trades through intermediaries, especially towards Eastern Europe, Central Asia, the Caucasus and the Middle East.</p>",
+    'svc.fta.more': "<h2 class=\"panel__sub\">Where supply chain risk hides</h2><p>Regulatory risk does not stop at your direct partner. A supplier that looks clean may have a sanctioned owner, a component may come from a restricted source, and a subcontractor may cause an export control breach. The result can be halted deliveries, goods stuck at customs, a lost key customer or an investigation.</p><p>More and more large corporate and public customers ask their suppliers to show supply chain due diligence. Companies that can document it gain a competitive edge.</p><h2 class=\"panel__sub\">How we work</h2><p>We map your supply chain and build a risk map based on each supplier’s country, ownership, products and role. We vet and qualify key suppliers, screen them against sanctions lists, and check whether the items they supply are subject to export control or import restrictions.</p><p>We then build the necessary representations, audit rights and termination rights into your contracts, and agree in advance what to do if a partner is listed later. We prepare business continuity plans for critical suppliers and train your purchasing team.</p><h2 class=\"panel__sub\">Who is it for?</h2><p>Manufacturers sourcing materials and components from many countries, companies in defence and automotive supply chains, and anyone whose customer asks for supplier due diligence or a compliance statement.</p>",
 
     'nav.home': 'Home',
     'nav.brand': 'ITC – back to home',
@@ -2015,6 +2056,9 @@ window.ITC_I18N = {
   var VIEWS = ['home', 'about', 'services', 'news', 'contact', 'legal'];
   var LEGAL = ['impresszum', 'adatkezeles'];
   var SERVICES = ['export', 'sanctions', 'fta'];
+  /* A szolgáltatások önálló aloldalai (saját cím a Google számára): exportellenorzes.html stb.
+     Az oldalakat a  node build-pages.js  készíti el az index.html-ből. */
+  var PAGES = { export: 'exportellenorzes', sanctions: 'szankciok', fta: 'ellatasi-lanc' };
   var DICT = window.ITC_I18N;
   var body = document.body;
   var lang = 'hu';
@@ -2033,8 +2077,7 @@ window.ITC_I18N = {
   function applyLang(next) {
     lang = DICT[next] ? next : 'hu';
     document.documentElement.lang = lang;
-    document.title = t('meta.title');
-    $('meta[name="description"]').setAttribute('content', t('meta.description'));
+    applyMeta();
 
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
@@ -2080,6 +2123,19 @@ window.ITC_I18N = {
     if (typeof fitPanels === 'function' && current === 'services') fitPanels();
   }
 
+  /* Az aloldalakon saját cím és leírás (a böngésző fülén és a Google-ben is) */
+  function pageFromPath() {
+    var slug = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+    for (var id in PAGES) if (PAGES[id] === slug) return id;
+    return null;
+  }
+  function applyMeta() {
+    var r = parseHash();
+    var page = r.view === 'services' && pageFromPath() ? (SERVICES.indexOf(r.sub) > -1 ? r.sub : pageFromPath()) : null;
+    document.title = t(page ? 'page.' + page + '.title' : 'meta.title');
+    $('meta[name="description"]').setAttribute('content', t(page ? 'page.' + page + '.description' : 'meta.description'));
+  }
+
   /* Nyelvválasztó */
   var langBtn = $('.lang__btn');
   var langMenu = $('#lang-menu');
@@ -2117,6 +2173,8 @@ window.ITC_I18N = {
 
   /* ================= Nézetváltás (hash-alapú) ================= */
   function parseHash() {
+    /* aloldal (pl. /szankciok) hash nélkül: a megfelelő szolgáltatás nyílik meg */
+    if (!location.hash.replace(/^#\/?/, '') && pageFromPath()) return { view: 'services', sub: pageFromPath() };
     var parts = location.hash.replace(/^#\/?/, '').split('/');
     /* az Impresszum és az Adatkezelési tájékoztató a Kapcsolat aloldalai */
     if (parts[0] === 'contact' && LEGAL.indexOf(parts[1]) > -1) return { view: 'legal', sub: parts[1] };
@@ -2129,6 +2187,7 @@ window.ITC_I18N = {
     var changed = r.view !== current;
     var initial = current === null;
 
+    applyMeta();
     if (changed) {
       $$('.view').forEach(function (v) {
         var on = v.dataset.view === r.view;
@@ -2189,6 +2248,8 @@ window.ITC_I18N = {
     var box = panels[0].parentElement;
     box.style.setProperty('--ps', '1');
     if (window.innerWidth <= 820 || window.innerHeight <= 520 || current !== 'services') return;
+    var mores = $$('.panel__more');
+    mores.forEach(function (m) { m.style.display = 'none'; });
     var saved = panels.map(function (p) { return p.hidden; });
     panels.forEach(function (p) { p.hidden = false; p.style.position = 'absolute'; p.style.inset = '0'; p.style.visibility = 'hidden'; });
     var fits = function () { return panels.every(function (p) { return p.scrollHeight <= p.clientHeight + 1; }); };
@@ -2198,13 +2259,20 @@ window.ITC_I18N = {
       box.style.setProperty('--ps', String(ps));
     }
     panels.forEach(function (p, i) { p.hidden = saved[i]; p.style.position = ''; p.style.inset = ''; p.style.visibility = ''; });
+    mores.forEach(function (m) { m.style.display = ''; });
   }
   window.addEventListener('resize', function () { if (current === 'services') fitPanels(); });
 
+  /* Fülváltáskor a cím: az aloldalakon a másik szolgáltatás aloldala, a főoldalon #services/… */
+  function setServiceUrl(id) {
+    if (pageFromPath() && location.protocol.indexOf('http') === 0) history.replaceState(null, '', PAGES[id]);
+    else history.replaceState(null, '', '#services/' + id);
+    applyMeta();
+  }
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () {
       selectService(tab.dataset.service);
-      history.replaceState(null, '', '#services/' + tab.dataset.service);
+      setServiceUrl(tab.dataset.service);
     });
     tab.addEventListener('keydown', function (e) {
       var dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -2212,7 +2280,7 @@ window.ITC_I18N = {
       if (idx < 0) return;
       e.preventDefault();
       selectService(tabs[idx].dataset.service, true);
-      history.replaceState(null, '', '#services/' + tabs[idx].dataset.service);
+      setServiceUrl(tabs[idx].dataset.service);
     });
   });
 
@@ -2415,6 +2483,15 @@ window.ITC_I18N = {
     if (location.hash !== target) {
       try { history.pushState(null, '', target); } catch (err) { location.hash = target; }
     }
+    route();
+  });
+  /* A szolgáltatás-aloldalakra mutató linkek (pl. a főoldali kártyák) újratöltés nélkül váltanak */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-page-link]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (location.protocol.indexOf('http') !== 0) return;
+    e.preventDefault();
+    try { history.pushState(null, '', a.getAttribute('href')); } catch (err) { location.href = a.href; return; }
     route();
   });
   window.addEventListener('popstate', route);

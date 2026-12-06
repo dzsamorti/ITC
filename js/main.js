@@ -23,6 +23,9 @@
   var VIEWS = ['home', 'about', 'services', 'news', 'contact', 'legal'];
   var LEGAL = ['impresszum', 'adatkezeles'];
   var SERVICES = ['export', 'sanctions', 'fta'];
+  /* A szolgáltatások önálló aloldalai (saját cím a Google számára): exportellenorzes.html stb.
+     Az oldalakat a  node build-pages.js  készíti el az index.html-ből. */
+  var PAGES = { export: 'exportellenorzes', sanctions: 'szankciok', fta: 'ellatasi-lanc' };
   var DICT = window.ITC_I18N;
   var body = document.body;
   var lang = 'hu';
@@ -41,8 +44,7 @@
   function applyLang(next) {
     lang = DICT[next] ? next : 'hu';
     document.documentElement.lang = lang;
-    document.title = t('meta.title');
-    $('meta[name="description"]').setAttribute('content', t('meta.description'));
+    applyMeta();
 
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
@@ -88,6 +90,19 @@
     if (typeof fitPanels === 'function' && current === 'services') fitPanels();
   }
 
+  /* Az aloldalakon saját cím és leírás (a böngésző fülén és a Google-ben is) */
+  function pageFromPath() {
+    var slug = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+    for (var id in PAGES) if (PAGES[id] === slug) return id;
+    return null;
+  }
+  function applyMeta() {
+    var r = parseHash();
+    var page = r.view === 'services' && pageFromPath() ? (SERVICES.indexOf(r.sub) > -1 ? r.sub : pageFromPath()) : null;
+    document.title = t(page ? 'page.' + page + '.title' : 'meta.title');
+    $('meta[name="description"]').setAttribute('content', t(page ? 'page.' + page + '.description' : 'meta.description'));
+  }
+
   /* Nyelvválasztó */
   var langBtn = $('.lang__btn');
   var langMenu = $('#lang-menu');
@@ -125,6 +140,8 @@
 
   /* ================= Nézetváltás (hash-alapú) ================= */
   function parseHash() {
+    /* aloldal (pl. /szankciok) hash nélkül: a megfelelő szolgáltatás nyílik meg */
+    if (!location.hash.replace(/^#\/?/, '') && pageFromPath()) return { view: 'services', sub: pageFromPath() };
     var parts = location.hash.replace(/^#\/?/, '').split('/');
     /* az Impresszum és az Adatkezelési tájékoztató a Kapcsolat aloldalai */
     if (parts[0] === 'contact' && LEGAL.indexOf(parts[1]) > -1) return { view: 'legal', sub: parts[1] };
@@ -137,6 +154,7 @@
     var changed = r.view !== current;
     var initial = current === null;
 
+    applyMeta();
     if (changed) {
       $$('.view').forEach(function (v) {
         var on = v.dataset.view === r.view;
@@ -197,6 +215,8 @@
     var box = panels[0].parentElement;
     box.style.setProperty('--ps', '1');
     if (window.innerWidth <= 820 || window.innerHeight <= 520 || current !== 'services') return;
+    var mores = $$('.panel__more');
+    mores.forEach(function (m) { m.style.display = 'none'; });
     var saved = panels.map(function (p) { return p.hidden; });
     panels.forEach(function (p) { p.hidden = false; p.style.position = 'absolute'; p.style.inset = '0'; p.style.visibility = 'hidden'; });
     var fits = function () { return panels.every(function (p) { return p.scrollHeight <= p.clientHeight + 1; }); };
@@ -206,13 +226,20 @@
       box.style.setProperty('--ps', String(ps));
     }
     panels.forEach(function (p, i) { p.hidden = saved[i]; p.style.position = ''; p.style.inset = ''; p.style.visibility = ''; });
+    mores.forEach(function (m) { m.style.display = ''; });
   }
   window.addEventListener('resize', function () { if (current === 'services') fitPanels(); });
 
+  /* Fülváltáskor a cím: az aloldalakon a másik szolgáltatás aloldala, a főoldalon #services/… */
+  function setServiceUrl(id) {
+    if (pageFromPath() && location.protocol.indexOf('http') === 0) history.replaceState(null, '', PAGES[id]);
+    else history.replaceState(null, '', '#services/' + id);
+    applyMeta();
+  }
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () {
       selectService(tab.dataset.service);
-      history.replaceState(null, '', '#services/' + tab.dataset.service);
+      setServiceUrl(tab.dataset.service);
     });
     tab.addEventListener('keydown', function (e) {
       var dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -220,7 +247,7 @@
       if (idx < 0) return;
       e.preventDefault();
       selectService(tabs[idx].dataset.service, true);
-      history.replaceState(null, '', '#services/' + tabs[idx].dataset.service);
+      setServiceUrl(tabs[idx].dataset.service);
     });
   });
 
@@ -423,6 +450,15 @@
     if (location.hash !== target) {
       try { history.pushState(null, '', target); } catch (err) { location.hash = target; }
     }
+    route();
+  });
+  /* A szolgáltatás-aloldalakra mutató linkek (pl. a főoldali kártyák) újratöltés nélkül váltanak */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-page-link]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (location.protocol.indexOf('http') !== 0) return;
+    e.preventDefault();
+    try { history.pushState(null, '', a.getAttribute('href')); } catch (err) { location.href = a.href; return; }
     route();
   });
   window.addEventListener('popstate', route);
